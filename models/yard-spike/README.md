@@ -401,13 +401,13 @@ Good first contributions:
 
 ## License and attribution
 
-This model is a derivative of **"Configurable Spike" by Cobo**, released under Creative Commons Attribution-NonCommercial. <!-- Link to the original listing goes here once located. -->
+This model is a derivative of **["Configurable Spike" by Cobo](https://makerworld.com/en/models/1114311-configurable-spike)**, released on MakerWorld under Creative Commons Attribution-NonCommercial.
 
 This repository is licensed under **[CC BY-NC 4.0](LICENSE)**, the same terms. That covers the model, the presets, the helper scripts in `tools/` and the images in `docs/`.
 
 You may share and adapt it, you must credit the original author and this project, and you may not use it commercially. A suitable credit line for a remix:
 
-> Based on "Configurable Yard Spike" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/yard-spike), itself derived from "Configurable Spike" by Cobo. Licensed CC BY-NC 4.0.
+> Based on "Configurable Yard Spike" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/yard-spike), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
 
 If you are unsure whether a platform's rewards program counts as commercial use, check that platform's policy before publishing.
 
@@ -419,6 +419,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 
 ### Unreleased
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
+- Linked Cobo's original listing in License and attribution, and added it to the credit line.
 - Added `LICENSE`, `tools/verify.py`, `tools/render_images.py` and rendered images for the README.
 - Added a gallery of variants: spine counts, support free mode, retention hardware, sizes, and a close-up of each preset. Images are now rendered from an exported mesh, so every face is one colour.
 - README figures re-measured: tip-profile volumes now reflect the default `Support_free = true`, the bridged-area and material-cost figures state which plates they count, and the Original-shape match is qualified to `Roundness = 8`.
