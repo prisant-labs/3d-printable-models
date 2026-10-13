@@ -52,25 +52,28 @@ SCAD = os.path.join(ROOT, "yard-spike-parametric.scad")
 PRESETS = os.path.join(ROOT, "yard-spike-parametric.json")
 
 LIMIT_DEG = 45.0
-TOL_DEG = 0.01       # a 45 degree chamfer sits exactly on the limit, so allow float noise
+TOL_DEG = 0.01  # a 45 degree chamfer sits exactly on the limit, so allow float noise
 FLAT_DEG = 89.9
-SLIVER_MM2 = 0.001   # CGAL exports leave needle triangles whose normals mean nothing
+SLIVER_MM2 = 0.001  # CGAL exports leave needle triangles whose normals mean nothing
 
 # Each row is (name, overrides). Overrides go to OpenSCAD as -D name=value on
 # top of the defaults in the .scad. Both connector shapes run the same sweep.
 SWEEP = [
-    ("defaults",           {}),
-    ("solid, Spines=0",    {"Spines": 0}),
-    ("Spines=3",           {"Spines": 3}),
-    ("Spines=6",           {"Spines": 6}),
-    ("Spines=8",           {"Spines": 8}),
-    ("ogive tip",          {"Tip_style": "ogive"}),
-    ("chisel tip",         {"Tip_style": "chisel"}),
-    ("rings, 0.3 fit",     {"Grip_rings": 2, "Fit_clearance": 0.3}),
-    ("screw hole, rings",  {"Screw_hole": 3.5, "Grip_rings": 2, "Connector_depth": 18, "Fit_clearance": 0.35}),
-    ("size 9",             {"Connector_size": 9}),
-    ("size 30",            {"Connector_size": 30}),
-    ("Support_free off",   {"Support_free": False}),
+    ("defaults", {}),
+    ("solid, Spines=0", {"Spines": 0}),
+    ("Spines=3", {"Spines": 3}),
+    ("Spines=6", {"Spines": 6}),
+    ("Spines=8", {"Spines": 8}),
+    ("ogive tip", {"Tip_style": "ogive"}),
+    ("chisel tip", {"Tip_style": "chisel"}),
+    ("rings, 0.3 fit", {"Grip_rings": 2, "Fit_clearance": 0.3}),
+    (
+        "screw hole, rings",
+        {"Screw_hole": 3.5, "Grip_rings": 2, "Connector_depth": 18, "Fit_clearance": 0.35},
+    ),
+    ("size 9", {"Connector_size": 9}),
+    ("size 30", {"Connector_size": 30}),
+    ("Support_free off", {"Support_free": False}),
 ]
 
 
@@ -102,10 +105,12 @@ def render(openscad, out, preset=None, overrides=None):
     for key, value in (overrides or {}).items():
         cmd += ["-D", f"{key}={scad_literal(value)}"]
     cmd.append(SCAD)
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     log = proc.stdout + proc.stderr
     if proc.returncode != 0 or not os.path.exists(out):
-        lines = [l for l in log.strip().splitlines() if "ERROR" in l or "assert" in l.lower()]
+        lines = [
+            line for line in log.strip().splitlines() if "ERROR" in line or "assert" in line.lower()
+        ]
         raise RuntimeError(lines[0] if lines else "OpenSCAD failed")
     return log
 
@@ -156,7 +161,7 @@ def measure(tris):
         return a
 
     first = {}
-    for e, f in zip(edge_id.ravel(), np.tile(np.arange(len(faces)), 3)):
+    for e, f in zip(edge_id.ravel(), np.tile(np.arange(len(faces)), 3), strict=False):
         if e in first:
             a, b = find(first[e]), find(f)
             if a != b:
@@ -203,7 +208,9 @@ def measure(tris):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--openscad", default=os.environ.get("OPENSCAD", "openscad"))
     ap.add_argument("--presets", action="store_true", help="saved presets only, skip the matrix")
     ap.add_argument("--only", help="only configurations whose name contains this text")
@@ -217,12 +224,16 @@ def main():
 
     if shutil.which(args.openscad) is None and not os.path.exists(args.openscad):
         sys.exit(f"OpenSCAD not found at '{args.openscad}'. Pass --openscad or set OPENSCAD.")
-    version = subprocess.run([args.openscad, "--version"], capture_output=True, text=True)
+    version = subprocess.run(
+        [args.openscad, "--version"], capture_output=True, text=True, check=False
+    )
     print((version.stdout + version.stderr).strip() + "\n")
 
     saved = load_presets()
-    jobs = [(f"preset: {name}", name, None, str(p.get("Support_free", "true")).lower() == "true")
-            for name, p in saved.items()]
+    jobs = [
+        (f"preset: {name}", name, None, str(p.get("Support_free", "true")).lower() == "true")
+        for name, p in saved.items()
+    ]
     if not args.presets:
         jobs += [(name, None, o, o.get("Support_free", True)) for name, o in matrix()]
     if args.only:
@@ -231,8 +242,10 @@ def main():
     outdir = args.keep or tempfile.mkdtemp(prefix="spike-verify-")
     os.makedirs(outdir, exist_ok=True)
 
-    header = (f"{'configuration':<38} {'tris':>6} {'volume':>8} {'parts':>5} {'solid':>5} "
-              f"{'steepest':>8} {'>45 area':>8} {'flat area':>9} {'top area':>8}  result")
+    header = (
+        f"{'configuration':<38} {'tris':>6} {'volume':>8} {'parts':>5} {'solid':>5} "
+        f"{'steepest':>8} {'>45 area':>8} {'flat area':>9} {'top area':>8}  result"
+    )
     print(header)
     print("-" * len(header))
     failures = 0
@@ -256,9 +269,13 @@ def main():
         if support_free and m["steep_area"] > 0.005:
             problems.append("overhang past 45")
         failures += bool(problems)
-        print(f"{name:<38} {m['triangles']:>6} {m['volume']:>8.0f} {m['parts']:>5} {'yes' if solid else 'NO':>5} "
-              f"{m['steepest']:>8.1f} {m['steep_area']:>8.2f} {m['flat_area']:>9.2f} {m['top_area']:>8.2f}  "
-              f"{'ok' if not problems else ', '.join(problems)}")
+        print(
+            f"{name:<38} {m['triangles']:>6} {m['volume']:>8.0f} {m['parts']:>5} "
+            f"{'yes' if solid else 'NO':>5} "
+            f"{m['steepest']:>8.1f} {m['steep_area']:>8.2f} "
+            f"{m['flat_area']:>9.2f} {m['top_area']:>8.2f}  "
+            f"{'ok' if not problems else ', '.join(problems)}"
+        )
 
     print(f"\n{len(jobs) - failures} of {len(jobs)} passed")
     if args.keep:

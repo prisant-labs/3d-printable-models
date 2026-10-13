@@ -48,10 +48,10 @@ INK = (60, 60, 60)
 
 # Cameras are OpenSCAD --camera values: target x,y,z, rotation x,y,z, distance.
 # Rotation x is 0 looking straight down, 90 level, past 90 looking up.
-CONNECTOR = (0, 0, 5, 62, 0, 30, 90)      # 3/4 view of the connector end
-UNDERSIDE = (0, 0, 4, 112, 0, 30, 85)     # looking up at the plates
-STANDING = (0, 0, 0, 80, 0, 30, 0)        # whole part, fitted to the frame
-TIP = (0, 0, 106, 80, 0, 35, 70)          # the last 15 mm
+CONNECTOR = (0, 0, 5, 62, 0, 30, 90)  # 3/4 view of the connector end
+UNDERSIDE = (0, 0, 4, 112, 0, 30, 85)  # looking up at the plates
+STANDING = (0, 0, 0, 80, 0, 30, 0)  # whole part, fitted to the frame
+TIP = (0, 0, 106, 80, 0, 35, 70)  # the last 15 mm
 
 
 class Renderer:
@@ -61,7 +61,7 @@ class Renderer:
         self.meshes = {}
 
     def run(self, args, what):
-        proc = subprocess.run([self.openscad] + args, capture_output=True, text=True)
+        proc = subprocess.run([self.openscad] + args, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             sys.exit(f"OpenSCAD failed on {what}:\n{proc.stdout}{proc.stderr}")
 
@@ -74,11 +74,12 @@ class Renderer:
             if preset:
                 args += ["-p", PRESETS, "-P", preset]
             for name, value in defines.items():
+                literal = value
                 if isinstance(value, bool):
-                    value = "true" if value else "false"
+                    literal = "true" if value else "false"
                 elif isinstance(value, str):
-                    value = f'"{value}"'
-                args += ["-D", f"{name}={value}"]
+                    literal = f'"{value}"'
+                args += ["-D", f"{name}={literal}"]
             self.run(args + [SCAD], preset or str(defines))
             self.meshes[key] = out
         return self.meshes[key]
@@ -90,8 +91,10 @@ class Renderer:
         wrapper = os.path.join(self.tmp, f"cut{n}.scad")
         out = os.path.join(self.tmp, f"cut{n}.stl")
         with open(wrapper, "w", encoding="utf-8") as f:
-            f.write(f'intersection() {{ import("{stl.replace(os.sep, "/")}"); '
-                    f"translate([-500, -500, -500]) cube([1000, 1000, {500 + z}]); }}\n")
+            f.write(
+                f'intersection() {{ import("{stl.replace(os.sep, "/")}"); '
+                f"translate([-500, -500, -500]) cube([1000, 1000, {500 + z}]); }}\n"
+            )
         self.run(["-o", out, wrapper], stl)
         return out
 
@@ -102,8 +105,13 @@ class Renderer:
         png = os.path.join(self.tmp, f"shot{n}.png")
         with open(wrapper, "w", encoding="utf-8") as f:
             f.write(f'color("{PART}") import("{stl.replace(os.sep, "/")}");\n')
-        args = ["-o", png, f"--imgsize={size[0]},{size[1]}",
-                f"--camera={','.join(str(c) for c in camera)}", f"--colorscheme={SCHEME}"]
+        args = [
+            "-o",
+            png,
+            f"--imgsize={size[0]},{size[1]}",
+            f"--camera={','.join(str(c) for c in camera)}",
+            f"--colorscheme={SCHEME}",
+        ]
         if ortho:
             args.append("--projection=o")
         if fit:
@@ -131,7 +139,7 @@ def strip(tiles, labels, pad=20):
     sheet = Image.new("RGB", (w, h), BG)
     draw = ImageDraw.Draw(sheet)
     x = 0
-    for tile, label in zip(tiles, labels):
+    for tile, label in zip(tiles, labels, strict=False):
         sheet.paste(tile, (x, 0))
         for i, line in enumerate(label.split("\n")):
             tw = draw.textlength(line, font=f)
@@ -145,7 +153,9 @@ def slug(name):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--openscad", default=os.environ.get("OPENSCAD", "openscad"))
     args = ap.parse_args()
     if shutil.which(args.openscad) is None and not os.path.exists(args.openscad):
@@ -179,23 +189,33 @@ def main():
             save(r.shot(r.mesh(p), (900, 900), CONNECTOR), "gallery", f"preset-{slug(p)}.png")
 
         # Tips at stock length and point diameter.
-        tiles = [r.shot(r.mesh(Connector_shape="circle", Tip_style=s), (420, 520), TIP)
-                 for s in ("cone", "ogive", "chisel")]
+        tiles = [
+            r.shot(r.mesh(Connector_shape="circle", Tip_style=s), (420, 520), TIP)
+            for s in ("cone", "ogive", "chisel")
+        ]
         save(strip(tiles, ["Cone", "Ogive", "Chisel"]), "tips.png")
 
         # Spine counts, cut off 30 mm up so the cross section reads as a star.
         counts = [0, 2, 3, 4, 6, 8]
-        tiles = [r.shot(r.section(r.mesh(Spines=n), 30), (360, 460), (0, 0, 12, 30, 0, 30, 105))
-                 for n in counts]
+        tiles = [
+            r.shot(r.section(r.mesh(Spines=n), 30), (360, 460), (0, 0, 12, 30, 0, 30, 105))
+            for n in counts
+        ]
         labels = ["Solid\nSpines = 0"] + [f"{n} spines\n " for n in counts[1:]]
         save(strip(tiles, labels), "gallery", "spines.png")
 
         # Support_free on and off, looking up at the undersides.
         combos = [("square", True), ("square", False), ("circle", True), ("circle", False)]
-        tiles = [r.shot(r.mesh(Connector_shape=s, Support_free=sf, Tie_band=False), (420, 460), UNDERSIDE)
-                 for s, sf in combos]
-        labels = [f"{'Square' if s == 'square' else 'Round'}\nSupport_free {'on' if sf else 'off'}"
-                  for s, sf in combos]
+        tiles = [
+            r.shot(
+                r.mesh(Connector_shape=s, Support_free=sf, Tie_band=False), (420, 460), UNDERSIDE
+            )
+            for s, sf in combos
+        ]
+        labels = [
+            f"{'Square' if s == 'square' else 'Round'}\nSupport_free {'on' if sf else 'off'}"
+            for s, sf in combos
+        ]
         save(strip(tiles, labels), "gallery", "support-free.png")
 
         # Retention hardware, building up on a round connector.
@@ -203,15 +223,22 @@ def main():
             ("Bare\n ", dict(Tie_band=False)),
             ("Tie band\n ", dict()),
             ("Grip rings\n+ 0.3 fit", dict(Grip_rings=2, Fit_clearance=0.3)),
-            ("Screw hole\n+ rings", dict(Screw_hole=3.5, Grip_rings=2, Connector_depth=18, Fit_clearance=0.35)),
+            (
+                "Screw hole\n+ rings",
+                dict(Screw_hole=3.5, Grip_rings=2, Connector_depth=18, Fit_clearance=0.35),
+            ),
         ]
-        tiles = [r.shot(r.mesh(Connector_shape="circle", **d), (420, 460), CONNECTOR) for _, d in steps]
+        tiles = [
+            r.shot(r.mesh(Connector_shape="circle", **d), (420, 460), CONNECTOR) for _, d in steps
+        ]
         save(strip(tiles, [label for label, _ in steps]), "gallery", "retention.png")
 
         # Sizes at one fixed scale, so the difference is real.
         sizes = [9, 15, 30]
-        tiles = [r.shot(r.mesh(Connector_size=s), (340, 1000), (0, 0, 54, 80, 0, 30, 330), ortho=True)
-                 for s in sizes]
+        tiles = [
+            r.shot(r.mesh(Connector_size=s), (340, 1000), (0, 0, 54, 80, 0, 30, 330), ortho=True)
+            for s in sizes
+        ]
         save(strip(tiles, [f"{s} mm connector" for s in sizes]), "gallery", "sizes.png")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
