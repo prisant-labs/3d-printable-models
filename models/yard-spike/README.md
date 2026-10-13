@@ -17,6 +17,8 @@ docs/                        images used by this README, plus a gallery of varia
 LICENSE                      CC BY-NC 4.0
 ```
 
+This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/yard-spike/`.
+
 The `.scad` and `.json` have to share a stem. That is how OpenSCAD finds the presets, so if you rename one, rename both.
 
 ---
@@ -85,8 +87,8 @@ Every picture here is rendered from the current `.scad` by `tools/render_images.
 ### OpenSCAD desktop
 
 ```bash
-git clone https://github.com/prisant-labs/3d-yard-spike-parametric-openscad.git
-cd 3d-yard-spike-parametric-openscad
+git clone https://github.com/prisant-labs/3d-printable-models.git
+cd 3d-printable-models/models/yard-spike
 openscad yard-spike-parametric.scad
 ```
 
@@ -322,7 +324,7 @@ The **Original shape** preset rebuilds Cobo's model from this code. At the prese
 
 ## How this model is verified
 
-Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it:
+Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/yard-spike/`. From the repository root, `python models/yard-spike/tools/verify.py` works too, because the script finds its files from its own location.
 
 ```bash
 python tools/verify.py                                   # presets plus the full matrix
@@ -382,7 +384,7 @@ Run `openscad.com`, not `openscad.exe`. Both live in the install folder; only th
 
 Issues and pull requests welcome.
 
-If you change geometry:
+If you change geometry, run these commands from `models/yard-spike/`:
 
 1. Run `python tools/verify.py` before and after, and paste both tables into the pull request. A screenshot is not enough to tell whether a change broke a joint.
 2. Keep it working on OpenSCAD 2021.01. That is what MakerWorld's Parametric Model Maker has run, so avoid anything added to the language since. Running `verify.py` against a 2021.01 binary catches it.
@@ -405,7 +407,7 @@ This repository is licensed under **[CC BY-NC 4.0](LICENSE)**, the same terms. T
 
 You may share and adapt it, you must credit the original author and this project, and you may not use it commercially. A suitable credit line for a remix:
 
-> Based on "Configurable Yard Spike" by Prisant Labs (github.com/prisant-labs/3d-yard-spike-parametric-openscad), itself derived from "Configurable Spike" by Cobo. Licensed CC BY-NC 4.0.
+> Based on "Configurable Yard Spike" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/yard-spike), itself derived from "Configurable Spike" by Cobo. Licensed CC BY-NC 4.0.
 
 If you are unsure whether a platform's rewards program counts as commercial use, check that platform's policy before publishing.
 
@@ -416,6 +418,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
+- Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
 - Added `LICENSE`, `tools/verify.py`, `tools/render_images.py` and rendered images for the README.
 - Added a gallery of variants: spine counts, support free mode, retention hardware, sizes, and a close-up of each preset. Images are now rendered from an exported mesh, so every face is one colour.
 - README figures re-measured: tip-profile volumes now reflect the default `Support_free = true`, the bridged-area and material-cost figures state which plates they count, and the Original-shape match is qualified to `Roundness = 8`.
