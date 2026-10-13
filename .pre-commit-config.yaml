@@ -1,0 +1,60 @@
+# Checks that run before each commit, and in CI on every push and pull request.
+# Install once per clone:   pip install pre-commit && pre-commit install
+# Check every tracked file: pre-commit run --all-files
+minimum_pre_commit_version: "4.0.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files  # meshes and large images belong in releases, not git
+        args: [--maxkb=1024]
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        exclude: \.md$
+
+  # Secrets in the files being committed. A full-history scan runs separately before going public.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: sca2d
+        name: SCA2D (OpenSCAD static analysis)
+        entry: python tools/lint_scad.py
+        language: python
+        additional_dependencies: [sca2d==0.4.0]
+        files: \.scad$
+
+      # Privacy guards. The patterns are generic on purpose: never put a real name,
+      # address or username in this file, because this file is published too.
+      - id: no-local-paths
+        name: No machine-specific paths (user folders, non-system drives)
+        language: pygrep
+        entry: '(?i)(\b[a-z]:[\\/]+users[\\/]+[^\\/\s]+|/(home|Users)/[a-z0-9._-]+/|\b[d-z]:[\\/]+[a-z0-9])'
+        exclude: ^\.pre-commit-config\.yaml$
+      - id: no-personal-emails
+        name: No personal email addresses
+        language: pygrep
+        entry: '(?i)[a-z0-9._%+-]+@(gmail|googlemail|yahoo|outlook|hotmail|live|icloud|me|aol|proton|protonmail)\.[a-z]{2,}'
+        exclude: ^\.pre-commit-config\.yaml$
+      - id: no-image-metadata
+        name: No GPS, camera or date metadata in images
+        entry: python tools/check_image_metadata.py
+        language: python
+        additional_dependencies: [pillow==12.3.0]
+        files: (?i)\.(jpe?g|png|webp|tiff?)$

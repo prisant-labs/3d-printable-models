@@ -1,0 +1,27 @@
+name: checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # The same hooks as a local commit: lint, formatting, privacy guards and gitleaks.
+      - name: Run pre-commit on every tracked file
+        run: |
+          pip install pre-commit==4.6.0
+          pre-commit run --all-files --show-diff-on-failure
