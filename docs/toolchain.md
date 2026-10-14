@@ -24,6 +24,7 @@ For CI, the official `openscad/openscad` Docker image has a `2021.01` tag and da
 ## Linting
 
 - `python tools/lint_scad.py FILE.scad` runs [SCA2D](https://pypi.org/project/sca2d/) and fails on any error or warning. SCA2D reads every branch of a model, so it also catches undefined or unused variables in code that a test render never runs.
+- `lint_scad.py` skips any file that includes or uses BOSL2, and prints a line saying so. SCA2D 0.4.0 cannot parse BOSL2's own files, and without BOSL2 installed it reports every BOSL2 module as undefined. A BOSL2 model relies on its own `tools/verify.py` instead.
 - [scadfmt](https://pypi.org/project/scadfmt/) can format `.scad` files. It is not enforced, because it removes hand-aligned columns.
 
 ## BOSL2
