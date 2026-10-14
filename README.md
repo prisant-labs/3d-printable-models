@@ -6,12 +6,12 @@ Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Cus
 
 | Model | What it is | License | OpenSCAD | Listing |
 |---|---|---|---|---|
-| | No model has been published in this repo yet. | | | |
+| [Customizable Ground Stake](models/ground-stake/) | A ground stake that plugs into a square post or round tubing and prints without supports | CC BY-NC 4.0 | 2021.01 and later, with BOSL2 | Not listed yet |
 
 ## Using a model
 
 1. Install [OpenSCAD](https://openscad.org/). The models are tested on OpenSCAD 2021.01 and on a recent development snapshot.
-2. Open `models/<model>/<model>.scad`, then open the Customizer with **Window > Customizer**.
+2. Open the model's `.scad` file in `models/<model>/`, then open the Customizer with **Window > Customizer**.
 3. Pick a preset or change the parameters, then render with **F6** and export an STL with **F7**.
 
 Each model's README covers its parameters, presets, printing advice and how it was verified.
