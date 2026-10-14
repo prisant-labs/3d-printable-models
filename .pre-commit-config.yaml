@@ -39,6 +39,8 @@ repos:
         language: python
         additional_dependencies: [sca2d==0.4.0]
         files: \.scad$
+        # Show the output even on a pass, so a skipped BOSL2 model is visible.
+        verbose: true
 
       # Privacy guards. The patterns are generic on purpose: never put a real name,
       # address or username in this file, because this file is published too.
