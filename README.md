@@ -6,7 +6,7 @@ Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Cus
 
 | Model | What it is | License | OpenSCAD | Listing |
 |---|---|---|---|---|
-| [Configurable Yard Spike](models/yard-spike/) | A ground spike that plugs into a square post or round tubing and prints without supports | CC BY-NC 4.0 | 2021.01 and later, with BOSL2 | Not listed yet |
+| [Customizable Ground Stake](models/ground-stake/) | A ground stake that plugs into a square post or round tubing and prints without supports | CC BY-NC 4.0 | 2021.01 and later, with BOSL2 | Not listed yet |
 
 ## Using a model
 

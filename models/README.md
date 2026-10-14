@@ -4,4 +4,4 @@ One self-contained folder per published model. Each folder holds the model's `.s
 
 | Folder | Model | License |
 |---|---|---|
-| [`yard-spike/`](yard-spike/) | Configurable Yard Spike | CC BY-NC 4.0 |
+| [`ground-stake/`](ground-stake/) | Customizable Ground Stake | CC BY-NC 4.0 |

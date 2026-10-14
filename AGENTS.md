@@ -36,6 +36,6 @@ The OpenSCAD versions, their install paths and the command-line gotchas are in [
 ## Git
 
 - Branch names are `<slug>/<topic>`, or `repo/<topic>` for repository-wide work.
-- Commit subjects start with the slug and a colon, such as `yard-spike: fix preset sizes`, or `repo:` for repository-wide work.
+- Commit subjects start with the slug and a colon, such as `ground-stake: fix preset sizes`, or `repo:` for repository-wide work.
 - Release tags are `<slug>/v<major>.<minor>.<patch>`.
 - Commit or push only when the maintainer asks.

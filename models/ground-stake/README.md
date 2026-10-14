@@ -1,23 +1,23 @@
-# Configurable Yard Spike
+# Customizable Ground Stake
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 [![OpenSCAD 2021.01+](https://img.shields.io/badge/OpenSCAD-2021.01%2B-f9d72c.svg)](https://openscad.org/downloads.html)
 [![Library: BOSL2](https://img.shields.io/badge/library-BOSL2-blue.svg)](https://github.com/BelfrySCAD/BOSL2)
 
-A parametric ground spike for OpenSCAD. Plugs into a square post or round tubing, prints standing up, and with one checkbox has **zero faces overhanging past 45 degrees** so it needs no supports and lays no bridges.
+A parametric ground stake for OpenSCAD. Plugs into a square post or round tubing, prints standing up, and with one checkbox has **zero faces overhanging past 45 degrees** so it needs no supports and lays no bridges.
 
 ![The connector end of the spike: grip rings, tie band and collar, with the flutes ramping closed under each plate](docs/hero.png)
 
 ```
-yard-spike-parametric.scad   the model
-yard-spike-parametric.json   five saved presets, auto-loaded by OpenSCAD
+ground-stake.scad            the model
+ground-stake.json            five saved presets, auto-loaded by OpenSCAD
 tools/verify.py              renders every configuration and measures the mesh
 tools/render_images.py       regenerates the pictures in docs/
 docs/                        images used by this README, plus a gallery of variants
 LICENSE                      CC BY-NC 4.0
 ```
 
-This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/yard-spike/`.
+This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/ground-stake/`.
 
 The `.scad` and `.json` have to share a stem. That is how OpenSCAD finds the presets, so if you rename one, rename both.
 
@@ -88,8 +88,8 @@ Every picture here is rendered from the current `.scad` by `tools/render_images.
 
 ```bash
 git clone https://github.com/prisant-labs/3d-printable-models.git
-cd 3d-printable-models/models/yard-spike
-openscad yard-spike-parametric.scad
+cd 3d-printable-models/models/ground-stake
+openscad ground-stake.scad
 ```
 
 Open **Window > Customizer**, pick a preset from the dropdown, adjust, then F6 and export STL.
@@ -100,9 +100,9 @@ Straight to STL from a preset:
 
 ```bash
 openscad -o spike.stl \
-  -p yard-spike-parametric.json \
+  -p ground-stake.json \
   -P "Round tube 15 mm ID" \
-  yard-spike-parametric.scad
+  ground-stake.scad
 ```
 
 Or override single values without touching the file:
@@ -110,7 +110,7 @@ Or override single values without touching the file:
 ```bash
 openscad -o spike.stl \
   -D 'Connector_shape="circle"' -D Connector_size=19 -D Fit_clearance=0.35 \
-  yard-spike-parametric.scad
+  ground-stake.scad
 ```
 
 `-D` values are OpenSCAD expressions, so strings keep their double quotes inside the shell quotes.
@@ -120,7 +120,7 @@ Be careful mixing a preset with `-D`. OpenSCAD 2021.01 applies the preset last, 
 On Windows, call `openscad.com` rather than `openscad.exe` so messages print to the console, and in PowerShell join the lines or swap the trailing `\` for a backtick:
 
 ```powershell
-& "C:\Program Files\OpenSCAD\openscad.com" -o spike.stl -p yard-spike-parametric.json -P "Round tube 15 mm ID" yard-spike-parametric.scad
+& "C:\Program Files\OpenSCAD\openscad.com" -o spike.stl -p ground-stake.json -P "Round tube 15 mm ID" ground-stake.scad
 ```
 
 ### MakerWorld Parametric Model Maker
@@ -156,7 +156,7 @@ Rendering speed depends on the geometry engine. The 2021.01 release uses CGAL an
 
 ## Presets
 
-`yard-spike-parametric.json` sits beside the `.scad` and OpenSCAD picks it up automatically when the filenames match. Each preset only lists the values it changes; everything else stays at the defaults in the `.scad`.
+`ground-stake.json` sits beside the `.scad` and OpenSCAD picks it up automatically when the filenames match. Each preset only lists the values it changes; everything else stays at the defaults in the `.scad`.
 
 | Preset | For | Volume |
 |---|---|---|
@@ -324,7 +324,7 @@ The **Original shape** preset rebuilds Cobo's model from this code. At the prese
 
 ## How this model is verified
 
-Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/yard-spike/`. From the repository root, `python models/yard-spike/tools/verify.py` works too, because the script finds its files from its own location.
+Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/ground-stake/`. From the repository root, `python models/ground-stake/tools/verify.py` works too, because the script finds its files from its own location.
 
 ```bash
 python tools/verify.py                                   # presets plus the full matrix
@@ -384,7 +384,7 @@ Run `openscad.com`, not `openscad.exe`. Both live in the install folder; only th
 
 Issues and pull requests welcome.
 
-If you change geometry, run these commands from `models/yard-spike/`:
+If you change geometry, run these commands from `models/ground-stake/`:
 
 1. Run `python tools/verify.py` before and after, and paste both tables into the pull request. A screenshot is not enough to tell whether a change broke a joint.
 2. Keep it working on OpenSCAD 2021.01. That is what MakerWorld's Parametric Model Maker has run, so avoid anything added to the language since. Running `verify.py` against a 2021.01 binary catches it.
@@ -407,7 +407,7 @@ This repository is licensed under **[CC BY-NC 4.0](LICENSE)**, the same terms. T
 
 You may share and adapt it, you must credit the original author and this project, and you may not use it commercially. A suitable credit line for a remix:
 
-> Based on "Configurable Yard Spike" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/yard-spike), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
+> Based on "Customizable Ground Stake" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/ground-stake), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
 
 If you are unsure whether a platform's rewards program counts as commercial use, check that platform's policy before publishing.
 
@@ -418,6 +418,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
+- Renamed from Configurable Yard Spike to Customizable Ground Stake, the name it will carry on MakerWorld. The files are now `ground-stake.scad` and `ground-stake.json`. If you saved your own presets in `yard-spike-parametric.json` from a clone of the old repository, rename that file to `ground-stake.json` so OpenSCAD still finds them. The old names never shipped in a release.
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
 - Linked Cobo's original listing in License and attribution, and added it to the credit line.
 - Added `LICENSE`, `tools/verify.py`, `tools/render_images.py` and rendered images for the README.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Measurement pass for yard-spike-parametric.scad.
+Measurement pass for ground-stake.scad.
 
 Renders each configuration to STL with OpenSCAD, then reads the mesh back and
 measures it, so a change is judged by numbers rather than by a screenshot.
@@ -48,8 +48,8 @@ import tempfile
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCAD = os.path.join(ROOT, "yard-spike-parametric.scad")
-PRESETS = os.path.join(ROOT, "yard-spike-parametric.json")
+SCAD = os.path.join(ROOT, "ground-stake.scad")
+PRESETS = os.path.join(ROOT, "ground-stake.json")
 
 LIMIT_DEG = 45.0
 TOL_DEG = 0.01  # a 45 degree chamfer sits exactly on the limit, so allow float noise

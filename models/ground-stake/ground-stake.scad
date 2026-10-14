@@ -1,5 +1,5 @@
 // =====================================================================
-// Yard Spike, parametric  (yard-spike-parametric.scad)  v5
+// Ground Stake, parametric  (ground-stake.scad)  v5
 // Prints standing up, connector down on the plate. No supports.
 // Derivative of Cobo's "Configurable Spike" (CC BY-NC).
 //
