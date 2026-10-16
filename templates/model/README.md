@@ -46,7 +46,7 @@ See the repository's [`CONTRIBUTING.md`](../../CONTRIBUTING.md). Fit reports are
 
 ## License and attribution
 
-<The license, the original source if this is a remix, and a suitable credit line.>
+<The license, which is CC BY-NC 4.0 for every model (see `docs/standards.md` section 7), the original source if this is a remix, and a suitable credit line.>
 
 ## Changelog
 

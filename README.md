@@ -4,9 +4,23 @@ Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Cus
 
 ## Models
 
-| Model | What it is | License | OpenSCAD | Listing |
-|---|---|---|---|---|
-| [Customizable Ground Stake](models/ground-stake/) | A ground stake that plugs into a square post or round tubing and prints without supports | CC BY-NC 4.0 | 2021.01 and later, with BOSL2 | Not listed yet |
+Each model below has a short summary here. Its own README, in its folder, is the full guide: parameters, presets, printing advice, how it is verified and where it came from.
+
+### [Customizable Ground Stake](models/ground-stake/)
+
+<a href="models/ground-stake/"><img src="models/ground-stake/docs/hero.png" alt="The ground stake's connector end, with grip rings, a tie band and a collar" width="480"></a>
+
+A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
+
+**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, with BOSL2 · **Printed:** an earlier version, v4, fitted a solar path light; v5 has not been printed · **Listing:** not listed yet
+
+### [Pool Skimmer Basket](models/pool-skimmer-basket/)
+
+<a href="models/pool-skimmer-basket/"><img src="models/pool-skimmer-basket/docs/hero.png" alt="The skimmer basket the right way up, with its rim at the top and square holes all around" width="480"></a>
+
+A replacement basket for an in-ground pool skimmer. The diameters, height, walls, hole pattern and fit are Customizer settings, and one end detaches so that every part prints flat. Three short fit tests check the fits before you print a whole basket.
+
+**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, no libraries · **Printed:** an earlier version, v1.3, is in use in a pool; v1.5 has not been printed · **Listing:** not listed yet
 
 ## Using a model
 
@@ -27,7 +41,7 @@ Each model's README covers its parameters, presets, printing advice and how it w
 
 ## Licensing
 
-Each model carries its own `LICENSE`, which governs everything in that model's folder. The [`LICENSE`](LICENSE) at the root is MIT. It covers the shared `docs/`, `tools/` and `templates/` folders and the files at the root of the repository.
+Each model carries its own `LICENSE`, which governs everything in that model's folder. Every model uses the same license, CC BY-NC 4.0. You may share and adapt a model if you credit it, but you may not use it commercially. The [`LICENSE`](LICENSE) at the root is MIT. It covers the shared `docs/`, `tools/` and `templates/` folders and the files at the root of the repository.
 
 ## Contributing
 
