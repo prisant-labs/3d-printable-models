@@ -4,5 +4,5 @@ One self-contained folder per published model. Each folder holds the model's `.s
 
 | Folder | Model | License |
 |---|---|---|
-| [`ground-stake/`](ground-stake/) | Customizable Ground Stake | CC BY-NC 4.0 |
+| [`ground-stake-print-vertical/`](ground-stake-print-vertical/) | Customizable Ground Stake (Vertical Print) | CC BY-NC 4.0 |
 | [`pool-skimmer-basket/`](pool-skimmer-basket/) | Pool Skimmer Basket | CC BY-NC 4.0 |

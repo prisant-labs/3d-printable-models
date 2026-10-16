@@ -62,14 +62,14 @@ A shared script moves into the root `tools/` folder when a second model needs it
 
 | Thing | Convention | Example |
 |---|---|---|
-| Model slug | kebab-case, naming the object rather than the technique | `ground-stake` |
-| Model file stem | `<slug>`. A stem that has shipped in a release or a listing stays unchanged, because OpenSCAD finds saved presets by the stem. | `ground-stake.scad` |
+| Model slug | kebab-case, naming the object rather than the technique. When two models make the same object, a suffix says how they differ. | `ground-stake-print-vertical` |
+| Model file stem | `<slug>`. A stem that has shipped in a release or a listing stays unchanged, because OpenSCAD finds saved presets by the stem. | `ground-stake-print-vertical.scad` |
 | Branch | `<slug>/<topic>`, or `repo/<topic>` for repository-wide work | `repo/scaffold` |
-| Commit subject | Starts with the slug and a colon, or `repo:` | `ground-stake: fix preset sizes` |
-| Release tag | `<slug>/v<major>.<minor>.<patch>` | `ground-stake/v5.0.0` |
+| Commit subject | Starts with the slug and a colon, or `repo:` | `ground-stake-print-vertical: fix preset sizes` |
+| Release tag | `<slug>/v<major>.<minor>.<patch>` | `ground-stake-print-vertical/v5.0.0` |
 | Library preset | kebab-case, naming what the size is for | `half-inch-pvc` |
 
-Tags carry the slug because each model is versioned on its own. `git tag -l 'ground-stake/*'` then lists one model's releases.
+Tags carry the slug because each model is versioned on its own. `git tag -l 'ground-stake-print-vertical/*'` then lists one model's releases.
 
 ## 4. OpenSCAD standards
 
