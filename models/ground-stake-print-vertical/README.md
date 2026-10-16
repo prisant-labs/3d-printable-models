@@ -1,4 +1,4 @@
-# Customizable Ground Stake
+# Customizable Ground Stake (Vertical Print)
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 [![OpenSCAD 2021.01+](https://img.shields.io/badge/OpenSCAD-2021.01%2B-f9d72c.svg)](https://openscad.org/downloads.html)
@@ -9,15 +9,15 @@ A parametric ground stake for OpenSCAD. Plugs into a square post or round tubing
 ![The connector end of the spike: grip rings, tie band and collar, with the flutes ramping closed under each plate](docs/hero.png)
 
 ```
-ground-stake.scad            the model
-ground-stake.json            five saved presets, auto-loaded by OpenSCAD
-tools/verify.py              renders every configuration and measures the mesh
-tools/render_images.py       regenerates the pictures in docs/
-docs/                        images used by this README, plus a gallery of variants
-LICENSE                      CC BY-NC 4.0
+ground-stake-print-vertical.scad   the model
+ground-stake-print-vertical.json   five saved presets, auto-loaded by OpenSCAD
+tools/verify.py                    renders every configuration and measures the mesh
+tools/render_images.py             regenerates the pictures in docs/
+docs/                              images used by this README, plus a gallery of variants
+LICENSE                            CC BY-NC 4.0
 ```
 
-This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/ground-stake/`.
+This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/ground-stake-print-vertical/`.
 
 The `.scad` and `.json` have to share a stem. That is how OpenSCAD finds the presets, so if you rename one, rename both.
 
@@ -88,8 +88,8 @@ Every picture here is rendered from the current `.scad` by `tools/render_images.
 
 ```bash
 git clone https://github.com/prisant-labs/3d-printable-models.git
-cd 3d-printable-models/models/ground-stake
-openscad ground-stake.scad
+cd 3d-printable-models/models/ground-stake-print-vertical
+openscad ground-stake-print-vertical.scad
 ```
 
 Open **Window > Customizer**, pick a preset from the dropdown, adjust, then F6 and export STL.
@@ -100,9 +100,9 @@ Straight to STL from a preset:
 
 ```bash
 openscad -o spike.stl \
-  -p ground-stake.json \
+  -p ground-stake-print-vertical.json \
   -P "Round tube 15 mm ID" \
-  ground-stake.scad
+  ground-stake-print-vertical.scad
 ```
 
 Or override single values without touching the file:
@@ -110,7 +110,7 @@ Or override single values without touching the file:
 ```bash
 openscad -o spike.stl \
   -D 'Connector_shape="circle"' -D Connector_size=19 -D Fit_clearance=0.35 \
-  ground-stake.scad
+  ground-stake-print-vertical.scad
 ```
 
 `-D` values are OpenSCAD expressions, so strings keep their double quotes inside the shell quotes.
@@ -120,7 +120,7 @@ Be careful mixing a preset with `-D`. OpenSCAD 2021.01 applies the preset last, 
 On Windows, call `openscad.com` rather than `openscad.exe` so messages print to the console, and in PowerShell join the lines or swap the trailing `\` for a backtick:
 
 ```powershell
-& "C:\Program Files\OpenSCAD\openscad.com" -o spike.stl -p ground-stake.json -P "Round tube 15 mm ID" ground-stake.scad
+& "C:\Program Files\OpenSCAD\openscad.com" -o spike.stl -p ground-stake-print-vertical.json -P "Round tube 15 mm ID" ground-stake-print-vertical.scad
 ```
 
 ### MakerWorld Parametric Model Maker
@@ -134,7 +134,7 @@ Upload the `.scad`, and PMM builds the customizer UI from the same parameter com
 | | |
 |---|---|
 | OpenSCAD | 2021.01 or newer. Tested on 2021.01 and a 2025.12 development snapshot |
-| Library | [BOSL2](https://github.com/BelfrySCAD/BOSL2). Tested against the July 2026 master |
+| Library | [BOSL2](https://github.com/BelfrySCAD/BOSL2). Tested against commit `afe82db`, from 2026-07-14 |
 | Tools (optional) | Python 3.8+ with `numpy` for `verify.py`, plus `Pillow` for `render_images.py` |
 
 Install BOSL2 by cloning it into your OpenSCAD library folder:
@@ -148,6 +148,8 @@ git clone https://github.com/BelfrySCAD/BOSL2.git ~/Documents/OpenSCAD/libraries
 git clone https://github.com/BelfrySCAD/BOSL2.git %USERPROFILE%\Documents\OpenSCAD\libraries\BOSL2
 ```
 
+The model is tested against BOSL2 commit `afe82db`. To use exactly that version, run `git checkout afe82db` inside the `BOSL2` folder after cloning. Newer commits have not been tested.
+
 The folder must be named exactly `BOSL2`. **File > Show Library Folder** in OpenSCAD opens the right place if yours is somewhere else.
 
 Rendering speed depends on the geometry engine. The 2021.01 release uses CGAL and takes about 4 seconds for a full render at the default `Roundness`. Newer development snapshots default to the Manifold engine, which does the same job in well under a second. Both produce the same volumes.
@@ -156,7 +158,7 @@ Rendering speed depends on the geometry engine. The 2021.01 release uses CGAL an
 
 ## Presets
 
-`ground-stake.json` sits beside the `.scad` and OpenSCAD picks it up automatically when the filenames match. Each preset only lists the values it changes; everything else stays at the defaults in the `.scad`.
+`ground-stake-print-vertical.json` sits beside the `.scad` and OpenSCAD picks it up automatically when the filenames match. Each preset only lists the values it changes; everything else stays at the defaults in the `.scad`.
 
 | Preset | For | Volume |
 |---|---|---|
@@ -324,7 +326,7 @@ The **Original shape** preset rebuilds Cobo's model from this code. At the prese
 
 ## How this model is verified
 
-Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/ground-stake/`. From the repository root, `python models/ground-stake/tools/verify.py` works too, because the script finds its files from its own location.
+Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/ground-stake-print-vertical/`. From the repository root, `python models/ground-stake-print-vertical/tools/verify.py` works too, because the script finds its files from its own location.
 
 ```bash
 python tools/verify.py                                   # presets plus the full matrix
@@ -346,6 +348,8 @@ The matrix is the five presets plus twelve variations run on both connector shap
 **Current state: 29 of 29 pass on OpenSCAD 2021.01 (CGAL) and on the 2025.12 snapshot (Manifold).** Every `Support_free` build reports 0.00 mm² of steep overhang and a single clean solid. The two builds with `Support_free` off report exactly the bridging described above.
 
 The guards are checked by hand. All thirteen `assert`s live together under `// ---- guards` in the `.scad`, and each has been tripped deliberately with a `-D` override (for example `-D Spines=1` or `-D Screw_hole=3.5 -D Tie_band=false`) to confirm it fires its own message and not a neighbour's.
+
+**Physical prints.** One print has been fit-tested. A v4 print with a 24 mm round connector, 30 mm deep, fitted inside the pole of a solar path light. v5 at the same settings renders the same connector, but v5 itself has not been printed yet.
 
 ---
 
@@ -384,7 +388,7 @@ Run `openscad.com`, not `openscad.exe`. Both live in the install folder; only th
 
 Issues and pull requests welcome.
 
-If you change geometry, run these commands from `models/ground-stake/`:
+If you change geometry, run these commands from `models/ground-stake-print-vertical/`:
 
 1. Run `python tools/verify.py` before and after, and paste both tables into the pull request. A screenshot is not enough to tell whether a change broke a joint.
 2. Keep it working on OpenSCAD 2021.01. That is what MakerWorld's Parametric Model Maker has run, so avoid anything added to the language since. Running `verify.py` against a 2021.01 binary catches it.
@@ -403,11 +407,11 @@ Good first contributions:
 
 This model is a derivative of **["Configurable Spike" by Cobo](https://makerworld.com/en/models/1114311-configurable-spike)**, released on MakerWorld under Creative Commons Attribution-NonCommercial.
 
-This repository is licensed under **[CC BY-NC 4.0](LICENSE)**, the same terms. That covers the model, the presets, the helper scripts in `tools/` and the images in `docs/`.
+This model is licensed under **[CC BY-NC 4.0](LICENSE)**, the same terms. That covers the model, the presets, the helper scripts in `tools/` and the images in `docs/`.
 
 You may share and adapt it, you must credit the original author and this project, and you may not use it commercially. A suitable credit line for a remix:
 
-> Based on "Customizable Ground Stake" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/ground-stake), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
+> Based on "Customizable Ground Stake (Vertical Print)" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/ground-stake-print-vertical), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
 
 If you are unsure whether a platform's rewards program counts as commercial use, check that platform's policy before publishing.
 
@@ -418,8 +422,9 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
-- Renamed from Configurable Yard Spike to Customizable Ground Stake, the name it will carry on MakerWorld. The files are now `ground-stake.scad` and `ground-stake.json`. If you saved your own presets in `yard-spike-parametric.json` from a clone of the old repository, rename that file to `ground-stake.json` so OpenSCAD still finds them. The old names never shipped in a release.
+- Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), the name it will carry on MakerWorld. The name now says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
+- Named the BOSL2 commit the model is tested against, `afe82db`, and recorded the first fit test.
 - Linked Cobo's original listing in License and attribution, and added it to the credit line.
 - Added `LICENSE`, `tools/verify.py`, `tools/render_images.py` and rendered images for the README.
 - Added a gallery of variants: spine counts, support free mode, retention hardware, sizes, and a close-up of each preset. Images are now rendered from an exported mesh, so every face is one colour.

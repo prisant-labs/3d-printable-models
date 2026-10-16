@@ -6,9 +6,9 @@ Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Cus
 
 Each model below has a short summary here. Its own README, in its folder, is the full guide: parameters, presets, printing advice, how it is verified and where it came from.
 
-### [Customizable Ground Stake](models/ground-stake/)
+### [Customizable Ground Stake (Vertical Print)](models/ground-stake-print-vertical/)
 
-<a href="models/ground-stake/"><img src="models/ground-stake/docs/hero.png" alt="The ground stake's connector end, with grip rings, a tie band and a collar" width="480"></a>
+<a href="models/ground-stake-print-vertical/"><img src="models/ground-stake-print-vertical/docs/hero.png" alt="The ground stake's connector end, with grip rings, a tie band and a collar" width="480"></a>
 
 A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
 

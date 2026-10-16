@@ -1,5 +1,5 @@
 // =====================================================================
-// Ground Stake, parametric  (ground-stake.scad)  v5
+// Ground Stake, vertical print, parametric  (ground-stake-print-vertical.scad)  v5
 // Prints standing up, connector down on the plate. No supports.
 // Derivative of Cobo's "Configurable Spike" (CC BY-NC).
 //

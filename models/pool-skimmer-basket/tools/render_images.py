@@ -8,7 +8,7 @@ Regenerate the README images from the current model.
 
 Each part is rendered to STL first and then photographed as an imported mesh. That gives every
 face one colour; rendering the .scad directly tints any surface cut by a subtraction, which reads
-as a defect in a picture. Follows ground-stake's tools/render_images.py.
+as a defect in a picture. Follows ground-stake-print-vertical's tools/render_images.py.
 
 The images go to docs/ beside the README. Run this after any change that alters geometry, so the
 README never shows a part the .scad no longer makes.

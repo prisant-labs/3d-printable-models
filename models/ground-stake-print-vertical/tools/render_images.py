@@ -37,8 +37,8 @@ import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCAD = os.path.join(ROOT, "ground-stake.scad")
-PRESETS = os.path.join(ROOT, "ground-stake.json")
+SCAD = os.path.join(ROOT, "ground-stake-print-vertical.scad")
+PRESETS = os.path.join(ROOT, "ground-stake-print-vertical.json")
 DOCS = os.path.join(ROOT, "docs")
 GALLERY = os.path.join(DOCS, "gallery")
 SCHEME = "Tomorrow"
