@@ -54,7 +54,7 @@ A shared script moves into the root `tools/` folder when a second model needs it
 5. The README has the standard sections (see section 6), and a script generates its images.
 6. A `LICENSE` file is in place, and the README records provenance (see section 7).
 7. No meshes are committed.
-8. The root README index lists the model.
+8. The root README lists the model with its hero image and a short summary (see section 6).
 9. The model's scripts point at the published file and run from the published folder.
 10. Nothing in the folder fails the privacy rules in section 8.
 
@@ -108,6 +108,7 @@ Tags carry the slug because each model is versioned on its own. `git tag -l 'gro
 
 ## 6. Model README, images and library
 
+- **Two levels of README.** The root README is the collection's front page. Each model gets a heading that links to its folder, its hero image, a summary of two or three sentences, and one line of facts: license, OpenSCAD version, whether it has been printed, and where it is listed. The model's own README is the full guide, and it stands alone. It must make sense to someone who never sees the root README, as if the folder had been copied out as its own repository. So it explains the model from the start and does not rely on the root README for anything.
 - The README sections, in order, are: what it makes, gallery, quick start, requirements, presets, parameters, printing, design notes, how it is verified, troubleshooting, contributing, license and attribution, and changelog. [`../templates/model/README.md`](../templates/model/README.md) is the template.
 - README images come from a script that renders exported meshes in one colour (`#d9822b`), so that no picture can drift from the model. They live in the model's `docs/` folder.
 - Real photos are curated copies, resized and stripped of metadata. They live in the model's `docs/photos/` folder.
@@ -117,6 +118,7 @@ Tags carry the slug because each model is versioned on its own. `git tag -l 'gro
 ## 7. Licensing and provenance
 
 - Each model carries its own `LICENSE`, which governs everything in its folder, including its scripts. The root `LICENSE` is MIT and covers only `docs/`, `tools/`, `templates/` and the root files.
+- **One license for every model.** Every model is licensed CC BY-NC 4.0, so the whole collection has one set of terms. A license binds the people who reuse a model, not its author. So the non-commercial term does not limit what Prisant Labs does with its own work. A remix is the exception, because the source's terms bind Prisant Labs as well. Check a source's license before remixing it: a share-alike or no-derivatives source cannot take these terms, so it needs a decision first.
 - A remix inherits its source's terms. Record who made the starting geometry, under which license, and where the evidence is, before promotion. AI-assisted origins belong in that record too.
 - A replacement part may name what it fits by brand and part number. It must not use the brand's logo or suggest endorsement.
 
