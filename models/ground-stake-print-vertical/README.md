@@ -422,7 +422,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
-- Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), the name it will carry on MakerWorld. The name now says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
+- Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), so the name says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
 - Named the BOSL2 commit the model is tested against, `afe82db`, and recorded the first fit test.
 - Linked Cobo's original listing in License and attribution, and added it to the credit line.
