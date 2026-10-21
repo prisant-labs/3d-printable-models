@@ -22,7 +22,7 @@ Usage:
   python tools/render_images.py
   python tools/render_images.py --openscad "C:/Program Files/OpenSCAD/openscad.com"
 
-Requires Python 3.8+, Pillow, OpenSCAD and BOSL2.
+Requires Python 3.10+, Pillow, OpenSCAD and BOSL2.
 """
 
 import argparse
