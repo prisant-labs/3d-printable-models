@@ -31,7 +31,7 @@ Usage:
   python tools/verify.py --stl part.stl         measure an STL you already have
   python tools/verify.py --openscad "C:/Program Files/OpenSCAD/openscad.com"
 
-Requires Python 3.8+, numpy, OpenSCAD and BOSL2. Set OPENSCAD or pass
+Requires Python 3.10+, numpy, OpenSCAD and BOSL2. Set OPENSCAD or pass
 --openscad if the binary is not on PATH.
 """
 

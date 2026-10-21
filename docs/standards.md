@@ -34,7 +34,7 @@ models/<slug>/
 └── tools/             verify.py and other scripts for this model
 ```
 
-A shared script moves into the root `tools/` folder when a second model needs it. Until then, it stays in the model's own `tools/` folder, so that the model folder stays self-contained.
+A script starts in its model's own `tools/` folder. When a second model needs it, either the script moves into the root `tools/` folder, or the second model keeps its own copy. A copy keeps each model folder self-contained, which is why the two ground stakes each carry their own `tools/verify.py`.
 
 ## 2. Model lifecycle
 

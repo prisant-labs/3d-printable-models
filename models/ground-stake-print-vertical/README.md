@@ -137,7 +137,7 @@ Upload the `.scad`, and PMM builds the customizer UI from the same parameter com
 |---|---|
 | OpenSCAD | 2021.01 or newer. Tested on 2021.01 and a 2025.12 development snapshot |
 | Library | [BOSL2](https://github.com/BelfrySCAD/BOSL2). Tested against commit `afe82db`, from 2026-07-14 |
-| Tools (optional) | Python 3.8+ with `numpy` for `verify.py`, plus `Pillow` for `render_images.py` |
+| Tools (optional) | Python 3.10+ with `numpy` for `verify.py`, plus `Pillow` for `render_images.py` |
 
 Install BOSL2 by cloning it into your OpenSCAD library folder:
 

@@ -82,7 +82,7 @@ Not listed yet. The Customizer follows the conventions that the Parametric Model
 |---|---|
 | OpenSCAD | 2021.01 or newer. Tested on 2021.01 and on a 2025.12 development snapshot. |
 | Libraries | None. |
-| Tools (optional) | Python 3.8 or newer. `verify.py` needs `numpy` and `trimesh`, and `render_images.py` needs `Pillow`. |
+| Tools (optional) | Python 3.10 or newer. `verify.py` needs `numpy` and `trimesh`, and `render_images.py` needs `Pillow`. |
 
 Rendering speed depends on the geometry engine. On OpenSCAD 2021.01, which uses the CGAL engine, the basket and its base together took 49 s to render at the default size and 66 s at 185 by 185 by 195 mm on the maintainer's workstation. The 2025.12 snapshot's Manifold engine renders the same in under a second.
 
