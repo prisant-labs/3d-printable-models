@@ -220,7 +220,7 @@ Volumes are measured by `tools/verify.py` and match on both geometry engines. Fo
 | `Tie_band` | true | checkbox | Solid band tying the spines together mid connector |
 | `Tie_band_thickness` | 2 | 0.4 to 30 | Grows on its own if it has to carry a screw hole |
 | `Grip_rings` | 0 | 0 to 8 | Rings that bite the tube wall |
-| `Grip_ring_height` | 0.3 | 0 to 3 | Real interference is this **minus** `Fit_clearance` |
+| `Grip_ring_height` | 0.3 | 0 to 3 | How far each ring stands proud, per side. See [sizing](#sizing-it-to-your-tube) |
 | `Grip_ring_thickness` | 1.6 | 0.4 to 15 | Measured along the spike |
 | `Screw_hole` | 0 | 0 to 20 | Cross hole through the tie band. Teardrop, so it prints clean |
 
@@ -283,7 +283,7 @@ The part comes out of OpenSCAD already standing on its connector, so slicers pla
 1. Measure the **inside** diameter of the tube, not the outside. That is `Connector_size`.
 2. Set `Fit_clearance` to 0.3 and print just the connector end as a test coupon. A short `Spike_length` and a stubby `Tip_length` make a quick one; the guards will tell you the minimum.
 3. Too tight, go up in 0.05 steps. Too loose, down.
-4. Once it slides, add `Grip_rings = 2`. Interference is `Grip_ring_height - Fit_clearance`, so 0.3 and 0.3 puts the rings right at nominal.
+4. Once it slides, add `Grip_rings = 2`. Each ring stands `Grip_ring_height` proud on each side, while `Fit_clearance` comes off the connector's full width. So the rings come out `2 × Grip_ring_height − Fit_clearance` wider than the tube: 0.3 and 0.3 puts them 0.3 mm over.
 5. If it will see wind, set `Screw_hole` and drive a self tapping screw through the tube wall into the tie band. The band thickens itself to suit.
 
 ---
@@ -424,6 +424,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
+- Corrected the `Grip_ring_height` help text and the sizing steps. The rings come out twice their height, minus `Fit_clearance`, wider than the tube; the old wording understated it by half.
 - Recorded a fit test of v5 in the pole of a solar path light, and linked the new sibling model that prints lying on its side.
 - Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), so the name says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
