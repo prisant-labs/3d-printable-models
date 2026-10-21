@@ -17,7 +17,7 @@ Usage:
   python -I tools/render_images.py
   python -I tools/render_images.py --openscad "C:/Program Files/OpenSCAD/openscad.com"
 
-Requires Python 3.8+, Pillow and OpenSCAD. A recent development snapshot is much faster.
+Requires Python 3.10+, Pillow and OpenSCAD. A recent development snapshot is much faster.
 """
 
 import argparse
