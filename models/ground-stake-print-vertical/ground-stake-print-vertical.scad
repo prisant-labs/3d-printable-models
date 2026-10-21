@@ -94,7 +94,7 @@ Tie_band = true;
 Tie_band_thickness = 2; // [0.4:0.05:30]
 // Rings that stand proud of the connector and bite the tube wall. 0 turns them off.
 Grip_rings = 0; // [0:1:8]
-// mm. How far each ring stands proud. Real interference is this minus Fit_clearance.
+// mm. How far each ring stands proud, per side. The rings come out twice this, minus Fit_clearance, wider than the tube.
 Grip_ring_height = 0.3; // [0:0.01:3]
 // mm. Thickness of each ring, measured along the spike.
 Grip_ring_thickness = 1.6; // [0.4:0.05:15]
