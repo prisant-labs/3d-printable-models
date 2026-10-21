@@ -1,0 +1,32 @@
+{
+    "parameterSets": {
+        "Square post 15 mm": {
+            "Connector_shape": "square",
+            "Connector_size": "15",
+            "Connector_depth": "15",
+            "Fit_clearance": "0.2"
+        },
+        "Round tube 15 mm ID": {
+            "Connector_shape": "circle",
+            "Connector_size": "15",
+            "Connector_depth": "15",
+            "Fit_clearance": "0.3",
+            "Grip_rings": "2",
+            "Grip_ring_height": "0.3"
+        },
+        "Solar path light, 24 mm": {
+            "Connector_shape": "circle",
+            "Connector_size": "24",
+            "Connector_depth": "30",
+            "Fit_clearance": "0.2",
+            "Lead_in_chamfer": "2",
+            "Spike_length": "110",
+            "Spike_base_length": "0",
+            "Grip_rings": "2",
+            "Grip_ring_height": "1",
+            "Grip_ring_thickness": "3",
+            "Collar_thickness": "4",
+            "Collar_lip": "2"
+        }
+    }
+}

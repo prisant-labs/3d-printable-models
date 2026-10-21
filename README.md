@@ -12,7 +12,15 @@ Each model below has a short summary here. Its own README, in its folder, is the
 
 A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
 
-**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, with BOSL2 · **Printed:** an earlier version, v4, fitted a solar path light; v5 has not been printed · **Listing:** not listed yet
+**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, with BOSL2 · **Printed:** v5 fitted a solar path light, as an earlier version, v4, did · **Listing:** not listed yet
+
+### [Customizable Ground Stake (Horizontal Print)](models/ground-stake-print-horizontal/)
+
+<a href="models/ground-stake-print-horizontal/"><img src="models/ground-stake-print-horizontal/docs/hero.png" alt="The horizontal ground stake lying as it prints, with two grip rings and a collar on the plug end" width="480"></a>
+
+A ground stake built to print lying on its side, so the spike's length runs along the layers instead of across them. Its section is solid, and a round plug is trimmed flat where it sits on the bed, so no face overhangs more than 40 degrees and it needs no supports. Three presets cover a square post, a round tube and the pole of a solar path light.
+
+**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, no libraries · **Printed:** the "Solar path light, 24 mm" preset fitted a solar path light · **Listing:** not listed yet
 
 ### [Pool Skimmer Basket](models/pool-skimmer-basket/)
 
