@@ -6,6 +6,8 @@
 
 A parametric ground stake for OpenSCAD. Plugs into a square post or round tubing, prints standing up, and with one checkbox has **zero faces overhanging past 45 degrees** so it needs no supports and lays no bridges.
 
+A sibling model, [Customizable Ground Stake (Horizontal Print)](../ground-stake-print-horizontal/), makes a solid stake that prints lying on its side, so its layers run along the spike instead of across it.
+
 ![The connector end of the spike: grip rings, tie band and collar, with the flutes ramping closed under each plate](docs/hero.png)
 
 ```
@@ -349,7 +351,7 @@ The matrix is the five presets plus twelve variations run on both connector shap
 
 The guards are checked by hand. All thirteen `assert`s live together under `// ---- guards` in the `.scad`, and each has been tripped deliberately with a `-D` override (for example `-D Spines=1` or `-D Screw_hole=3.5 -D Tie_band=false`) to confirm it fires its own message and not a neighbour's.
 
-**Physical prints.** One print has been fit-tested. A v4 print with a 24 mm round connector, 30 mm deep, fitted inside the pole of a solar path light. v5 at the same settings renders the same connector, but v5 itself has not been printed yet.
+**Physical prints.** Two prints have been fit-tested, both inside the pole of a solar path light. A v4 print with a 24 mm round connector, 30 mm deep, fitted first. A v5 print then fitted as well. It had a 24 mm round connector, 30 mm deep, with `Fit_clearance` 0.02, one grip ring 0.2 mm high and 3 mm thick, six spines and a chisel tip.
 
 ---
 
@@ -422,6 +424,7 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 ## Changelog
 
 ### Unreleased
+- Recorded a fit test of v5 in the pole of a solar path light, and linked the new sibling model that prints lying on its side.
 - Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), so the name says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
 - Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
 - Named the BOSL2 commit the model is tested against, `afe82db`, and recorded the first fit test.

@@ -12,7 +12,7 @@ Each model below has a short summary here. Its own README, in its folder, is the
 
 A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
 
-**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, with BOSL2 · **Printed:** an earlier version, v4, fitted a solar path light; v5 has not been printed · **Listing:** not listed yet
+**License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, with BOSL2 · **Printed:** v5 fitted a solar path light, as an earlier version, v4, did · **Listing:** not listed yet
 
 ### [Customizable Ground Stake (Horizontal Print)](models/ground-stake-print-horizontal/)
 
