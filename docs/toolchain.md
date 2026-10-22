@@ -19,6 +19,8 @@ For CI, the official `openscad/openscad` Docker image has a `2021.01` tag and da
 - **`--hardwarnings`** stops at the first warning. Use it in CI, so that a warning fails the build.
 - **`--export-format param`** (snapshot only) writes the Customizer's parsed parameters as JSON. It is the way to check the Customizer house style automatically.
 - **A clean-solid verdict comes from OpenSCAD's own report.** On 2021.01, look for `Simple: yes`. On the snapshot with Manifold, look for `Status: NoError`. Do not judge 2021.01 STL exports by edge pairing, because they contain zero-area needle triangles that make clean meshes look broken.
+- **A missing `import()` file is only a warning.** OpenSCAD prints `Can't open import file`, skips that import, writes the rest of the model and exits 0. The snapshot still reports `Status: NoError`, so a clean verdict does not prove that every import loaded. Use `--hardwarnings`, or fail the calling script on any `WARNING:` line. Both versions behave this way.
+- **A relative `import()` path is read from the `.scad` file's folder,** not from the folder OpenSCAD runs in. A script that writes a `.scad` file into a temporary folder must give `import()` absolute paths. Otherwise the import goes missing, with only the warning above. Both versions behave this way.
 - **The Windows snapshot may print `Fontconfig error: Cannot load default config file`.** Text still renders, so the line is harmless.
 
 ## Linting
