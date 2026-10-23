@@ -63,6 +63,7 @@ A script starts in its model's own `tools/` folder. When a second model needs it
 | Thing | Convention | Example |
 |---|---|---|
 | Model slug | kebab-case, naming the object rather than the technique. When two models make the same object, a suffix says how they differ. | `ground-stake-print-vertical` |
+| Model family | When several models belong to one modular system, each slug starts with a prefix that names the system. A part that joins two systems leads with the system it mounts on. | `<system>-<object>` |
 | Model file stem | `<slug>`. A stem that has shipped in a release or a listing stays unchanged, because OpenSCAD finds saved presets by the stem. | `ground-stake-print-vertical.scad` |
 | Branch | `<slug>/<topic>`, or `repo/<topic>` for repository-wide work | `repo/scaffold` |
 | Commit subject | Starts with the slug and a colon, or `repo:` | `ground-stake-print-vertical: fix preset sizes` |
@@ -70,6 +71,8 @@ A script starts in its model's own `tools/` folder. When a second model needs it
 | Library preset | kebab-case, naming what the size is for | `half-inch-pvc` |
 
 Tags carry the slug because each model is versioned on its own. `git tag -l 'ground-stake-print-vertical/*'` then lists one model's releases.
+
+A family stays flat in `models/`, with no folder per system. Branch names, commit subjects, release tags and script paths all assume `models/<slug>/`, so a nested folder would break them. A shared prefix still groups the family in every listing. A new object gets a new model, while a variant of the same object, such as another height or brace style, gets a parameter.
 
 ## 4. OpenSCAD standards
 
