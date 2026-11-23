@@ -1,5 +1,6 @@
 # Private workbenches, plans, session logs and scratch. Never published.
 _local/
+.playwright-mcp
 
 # Build output. Meshes are rendered from the .scad, not committed.
 *.stl
