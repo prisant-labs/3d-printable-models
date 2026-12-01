@@ -113,6 +113,10 @@ A family stays flat in `models/`, with no folder per system. Branch names, commi
 
 - **Two levels of README.** The root README is the collection's front page. Each model gets a heading that links to its folder, its hero image, a summary of two or three sentences, and one line of facts: license, OpenSCAD version, whether it has been printed, and where it is listed. The model's own README is the full guide, and it stands alone. It must make sense to someone who never sees the root README, as if the folder had been copied out as its own repository. So it explains the model from the start and does not rely on the root README for anything.
 - The README sections, in order, are: what it makes, gallery, quick start, requirements, presets, parameters, printing, design notes, how it is verified, troubleshooting, contributing, license and attribution, and changelog. [`../templates/model/README.md`](../templates/model/README.md) is the template.
+- **The top of a model README.** Above the sections come the title, a license badge and an OpenSCAD badge (plus a badge for any library), a tagline of one or two sentences, the hero image, and a short file tree. A contents list follows, linking every section.
+- **Extra sections.** A model may add a section that the standard list does not name, such as a sizing guide. Place it next to the standard section it explains, as a section of its own or a subsection of that one, and add it to the contents list. The standard sections keep their names and their order.
+- **Presets table.** It names each preset, what it fits, and its main dimensions or volume. It has no status column. Which presets have been printed is recorded under "How it is verified", in a "Physical prints" paragraph.
+- **Changelog.** It lists versions newest first. Before a model's first release tag, the newest entry is headed "vX (unreleased)". After the first tag, the history moves to the model's `CHANGELOG.md`.
 - README images come from a script that renders exported meshes in one colour (`#d9822b`), so that no picture can drift from the model. They live in the model's `docs/` folder.
 - Real photos are curated copies, resized and stripped of metadata. They live in the model's `docs/photos/` folder.
 - A guide moves out of the README into the model's `docs/` folder only when the README becomes too long to read.
@@ -123,6 +127,7 @@ A family stays flat in `models/`, with no folder per system. Branch names, commi
 - Each model carries its own `LICENSE`, which governs everything in its folder, including its scripts. The root `LICENSE` is MIT and covers only `docs/`, `tools/`, `templates/` and the root files.
 - **One license for every model.** Every model is licensed CC BY-NC 4.0, so the whole collection has one set of terms. A license binds the people who reuse a model, not its author. So the non-commercial term does not limit what Prisant Labs does with its own work. A remix is the exception, because the source's terms bind Prisant Labs as well. Check a source's license before remixing it: a share-alike or no-derivatives source cannot take these terms, so it needs a decision first.
 - A remix inherits its source's terms. Record who made the starting geometry, under which license, and where the evidence is, before promotion. AI-assisted origins belong in that record too.
+- **AI assistance is disclosed in the README.** Each model's "License and attribution" section ends with one line that starts "**AI assistance.**". It names the versions written with AI assistance and the tools used, or says that none was used. The line states only what the provenance record supports.
 - A replacement part may name what it fits by brand and part number. It must not use the brand's logo or suggest endorsement.
 
 ## 8. Privacy

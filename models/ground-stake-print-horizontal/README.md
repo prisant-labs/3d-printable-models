@@ -35,7 +35,7 @@ A sibling model, [Customizable Ground Stake (Vertical Print)](../ground-stake-pr
 - [Printing](#printing)
 - [Sizing it to your tube](#sizing-it-to-your-tube)
 - [Design notes](#design-notes)
-- [How this model is verified](#how-this-model-is-verified)
+- [How it is verified](#how-it-is-verified)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License and attribution](#license-and-attribution)
@@ -152,13 +152,13 @@ The model is a few hulls with no library, so it renders quickly. On 2021.01, the
 
 `ground-stake-print-horizontal.json` sits beside the `.scad`, and OpenSCAD loads it automatically because the file names match. Each preset lists the values that define it. Everything else stays at the defaults in the `.scad`.
 
-| Preset | For | Volume | Status |
-|---|---|---|---|
-| **Square post 15 mm** | A 15 mm square post, with a light slip fit | 13561 mm³ | Not printed |
-| **Round tube 15 mm ID** | A tube 15 mm across the inside, with two grip rings | 9435 mm³ | Not printed |
-| **Solar path light, 24 mm** | The 24 mm pole of a solar path light, with two large grip rings and a 30 mm deep plug | 29391 mm³ | Print-tested |
+| Preset | For | Volume |
+|---|---|---|
+| **Square post 15 mm** | A 15 mm square post, with a light slip fit | 13561 mm³ |
+| **Round tube 15 mm ID** | A tube 15 mm across the inside, with two grip rings | 9435 mm³ |
+| **Solar path light, 24 mm** | The 24 mm pole of a solar path light, with two large grip rings and a 30 mm deep plug | 29391 mm³ |
 
-"Print-tested" means that a print of the preset fitted the real part. "Not printed" means that the preset has been rendered and measured, but no print of it has been tried.
+Which presets have been printed is recorded under [How it is verified](#how-it-is-verified).
 
 The volumes are measured by `tools/verify.py`, and they match on both OpenSCAD builds. The section is solid, so the slicer's infill setting decides how much of that volume becomes plastic. For PETG at about 1.27 g/cm³, 1000 mm³ of solid part weighs about 1.3 g.
 
@@ -283,7 +283,7 @@ The part lies along +x, from the leading end of the plug at x = 0 to the point. 
 
 ---
 
-## How this model is verified
+## How it is verified
 
 Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/ground-stake-print-horizontal/`. From the repository root, `python models/ground-stake-print-horizontal/tools/verify.py` works too, because the script finds its files from its own location.
 
@@ -365,6 +365,8 @@ You may share and adapt it. You must credit the original author and this project
 > Based on "Customizable Ground Stake (Horizontal Print)" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/ground-stake-print-horizontal), itself derived from "Configurable Spike" by Cobo (makerworld.com/en/models/1114311-configurable-spike). Licensed CC BY-NC 4.0.
 
 If you are unsure whether a platform's rewards program counts as commercial use, check that platform's policy before publishing.
+
+**AI assistance.** Prisant Labs wrote this model with AI assistance (Claude), starting from the vertical print's v5.
 
 ---
 

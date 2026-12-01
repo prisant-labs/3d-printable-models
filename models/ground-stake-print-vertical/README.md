@@ -6,8 +6,6 @@
 
 A parametric ground stake for OpenSCAD. Plugs into a square post or round tubing, prints standing up, and with one checkbox has **zero faces overhanging past 45 degrees** so it needs no supports and lays no bridges.
 
-A sibling model, [Customizable Ground Stake (Horizontal Print)](../ground-stake-print-horizontal/), makes a solid stake that prints lying on its side, so its layers run along the spike instead of across it.
-
 ![The connector end of the spike: grip rings, tie band and collar, with the flutes ramping closed under each plate](docs/hero.png)
 
 ```
@@ -23,6 +21,8 @@ This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printa
 
 The `.scad` and `.json` have to share a stem. That is how OpenSCAD finds the presets, so if you rename one, rename both.
 
+A sibling model, [Customizable Ground Stake (Horizontal Print)](../ground-stake-print-horizontal/), makes a solid stake that prints lying on its side, so its layers run along the spike instead of across it.
+
 ---
 
 ## Contents
@@ -37,7 +37,7 @@ The `.scad` and `.json` have to share a stem. That is how OpenSCAD finds the pre
 - [Printing](#printing)
 - [Sizing it to your tube](#sizing-it-to-your-tube)
 - [Design notes](#design-notes)
-- [How this model is verified](#how-this-model-is-verified)
+- [How it is verified](#how-it-is-verified)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License and attribution](#license-and-attribution)
@@ -326,7 +326,7 @@ The **Original shape** preset rebuilds Cobo's model from this code. At the prese
 
 ---
 
-## How this model is verified
+## How it is verified
 
 Every change runs through a measurement pass rather than a visual check. `tools/verify.py` renders each configuration to STL, reads the mesh back and measures it. The commands below run from `models/ground-stake-print-vertical/`. From the repository root, `python models/ground-stake-print-vertical/tools/verify.py` works too, because the script finds its files from its own location.
 
@@ -419,22 +419,13 @@ If you are unsure whether a platform's rewards program counts as commercial use,
 
 Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build time and is BSD-2-Clause. It is not redistributed here.
 
+**AI assistance.** Prisant Labs wrote versions v2 to v5 with AI assistance (Claude), starting from Cobo's original.
+
 ---
 
 ## Changelog
 
-### Unreleased
-- Corrected the `Grip_ring_height` help text and the sizing steps. The rings come out twice their height, minus `Fit_clearance`, wider than the tube; the old wording understated it by half.
-- Recorded a fit test of v5 in the pole of a solar path light, and linked the new sibling model that prints lying on its side.
-- Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), so the name says how it prints. The folder is now `ground-stake-print-vertical/`, and the files are `ground-stake-print-vertical.scad` and `ground-stake-print-vertical.json`. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
-- Moved into prisant-labs/3d-printable-models, the Prisant Labs collection repo.
-- Named the BOSL2 commit the model is tested against, `afe82db`, and recorded the first fit test.
-- Linked Cobo's original listing in License and attribution, and added it to the credit line.
-- Added `LICENSE`, `tools/verify.py`, `tools/render_images.py` and rendered images for the README.
-- Added a gallery of variants: spine counts, support free mode, retention hardware, sizes, and a close-up of each preset. Images are now rendered from an exported mesh, so every face is one colour.
-- README figures re-measured: tip-profile volumes now reflect the default `Support_free = true`, the bridged-area and material-cost figures state which plates they count, and the Original-shape match is qualified to `Roundness = 8`.
-
-### v5
+### v5 (unreleased)
 - `Support_free` mode. Zero facets steeper than 45°, measured.
 - Fixed a latent mesh defect where certain collar thicknesses produced a 3-volume STL.
 - Fixed the collar chamfer deriving from nominal size instead of the actual plug, which left an unsupported ledge on clearance fits.
@@ -442,6 +433,11 @@ Third party: [BOSL2](https://github.com/BelfrySCAD/BOSL2) is included at build t
 - `Spines = 0` replaces the separate solid toggle.
 - Decimal customizer fields throughout, integer counts kept integer.
 - Five saved presets.
+- Corrected the `Grip_ring_height` help text and the sizing steps. The rings come out twice their height, minus `Fit_clearance`, wider than the tube; the old wording understated it by half.
+- Renamed from Configurable Yard Spike to Customizable Ground Stake (Vertical Print), so the name says how it prints. If you saved your own presets in `yard-spike-parametric.json` or `ground-stake.json` from an earlier clone, rename that file to `ground-stake-print-vertical.json` so OpenSCAD still finds them. The old names never shipped in a release.
+- Pinned the BOSL2 commit the model is tested against, `afe82db`.
+- Added `LICENSE`, `tools/verify.py`, `tools/render_images.py`, and a README with rendered images and a gallery of variants.
+- Fit-tested in the pole of a solar path light. See [How it is verified](#how-it-is-verified).
 
 ### v4
 - Variable spine count, thickness and clock angle, via a star mask rather than four fixed cutters.
