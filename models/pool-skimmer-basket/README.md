@@ -1,5 +1,8 @@
 # Pool skimmer basket
 
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+[![OpenSCAD 2021.01+](https://img.shields.io/badge/OpenSCAD-2021.01%2B-f9d72c.svg)](https://openscad.org/downloads.html)
+
 A parametric replacement basket for an in-ground pool skimmer, written in OpenSCAD. The diameters, height, walls, hole pattern and fit are all Customizer settings. One end of the basket detaches, so that every part prints flat on the bed.
 
 ![The basket the right way up, with its rim at the top and square holes all around](docs/hero.png)
@@ -15,6 +18,24 @@ LICENSE                    CC BY-NC 4.0
 ```
 
 This folder is one model in the Prisant Labs collection, [prisant-labs/3d-printable-models](https://github.com/prisant-labs/3d-printable-models), and the paths above are relative to `models/pool-skimmer-basket/`.
+
+---
+
+## Contents
+
+- [What it makes](#what-it-makes)
+- [Gallery](#gallery)
+- [Quick start](#quick-start)
+- [Requirements](#requirements)
+- [Presets](#presets)
+- [Parameters](#parameters)
+- [Printing](#printing)
+- [Design notes](#design-notes)
+- [How it is verified](#how-it-is-verified)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License and attribution](#license-and-attribution)
+- [Changelog](#changelog)
 
 ---
 
@@ -280,11 +301,13 @@ If you change the geometry, run `python tools/verify.py` before and after, and k
 
 This model is licensed under **[CC BY-NC 4.0](LICENSE)**. That covers the model, the helper scripts in `tools/` and the images in `docs/`.
 
-It adapts "Customizable round pool skimmer basket" by Nmosfet on Thingiverse (thing:4795900, https://www.thingiverse.com/thing:4795900), used under Creative Commons Attribution. Prisant Labs has changed it: versions 1.2 to 1.5 were written with AI assistance (Claude and ChatGPT) from Nmosfet's version 1.1.
+It adapts "Customizable round pool skimmer basket" by Nmosfet on Thingiverse (thing:4795900, https://www.thingiverse.com/thing:4795900), used under Creative Commons Attribution. Prisant Labs has changed it, starting from Nmosfet's version 1.1.
 
 You may share and adapt it, you must credit Nmosfet and this project, and you may not use it commercially. A suitable credit line for a remix:
 
 > Based on "Pool Skimmer Basket" by Prisant Labs (github.com/prisant-labs/3d-printable-models/tree/main/models/pool-skimmer-basket), itself adapted from "Customizable round pool skimmer basket" by Nmosfet (thingiverse.com/thing:4795900). Licensed CC BY-NC 4.0.
+
+**AI assistance.** Prisant Labs wrote versions v1.2 to v1.5 with AI assistance (Claude and ChatGPT), starting from Nmosfet's v1.1.
 
 ---
 
@@ -295,7 +318,7 @@ You may share and adapt it, you must credit Nmosfet and this project, and you ma
 - Three fit tests: the basket seat, the detachable part labelled with its clearance, and the skimmer rim.
 - The Customizer was tidied: tabs, readable names, help text and ranges on every setting, a Base/Rim dropdown, and guards for every value that can break the part.
 - Renders about twice as fast on OpenSCAD 2021.01: rows of holes are cut as 2D patterns, and circles get just enough facets for a 0.02 mm tolerance. `Circle_facets` now defaults to 0, meaning automatic.
-- Source: Claude Code sessions on 2026-10-09 and 2026-10-10, from the maintainer's v1.5 plan.
+- Source: AI-assisted sessions (Claude), 2026-10-09 and 2026-10-10, from the maintainer's v1.5 plan.
 
 ### v1.4
 - Side holes are cut at exactly the size set; v1.3's overcut had made 2 mm holes 2.3 mm.
@@ -304,15 +327,15 @@ You may share and adapt it, you must credit Nmosfet and this project, and you ma
 - The base holes keep a solid margin inside the base's edge.
 - A nested part that would touch the basket is placed beside it instead.
 - Added guards and summary messages.
-- Source: a Claude Code session on 2026-10-08, from the maintainer's v1.4 plan.
+- Source: an AI-assisted session (Claude), 2026-10-08, from the maintainer's v1.4 plan.
 
 ### v1.3
 - Made small holes robust: a tolerance on the hole cutters, clamped loop counts, and a pre-rendered cutter union.
-- Source: the ChatGPT chat "OpenSCAD hole size fix", 2025-08-20.
+- Source: an AI-assisted session (ChatGPT), 2025-08-20.
 
 ### v1.2
 - Pre-rendered the hole cutters with `render()`, which fixed a normalization error with small holes.
-- Source: unknown. A second, unrelated v1.2 from the Claude chat "OpenSCAD Pool Skimmer Basket Design" (2025-08-20) capped the hole counts; its changes did not carry forward.
+- Source: unknown. A second, unrelated v1.2 from an AI-assisted session (Claude), 2025-08-20, capped the hole counts; its changes did not carry forward.
 
 ### v1.1
 - Consolidated the functions and code, added experimental side clips, and added offsets for the base holes.

@@ -1,6 +1,8 @@
 # 3D printable models
 
-Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Customizer, so you can change its size and options and export your own STL. Ready-made sizes are attached to each model's releases and listings.
+Parametric OpenSCAD models from Prisant Labs. Each model opens in OpenSCAD's Customizer, so you can change its size and options and export your own STL.
+
+**Status:** there are three models here, and each has a script that renders it and measures the result. Both ground stakes have fitted a real part in a test print. No model has a tagged release or a MakerWorld listing yet, so for now you export your own STL from the `.scad` file. Each model's line below gains a listing link when it goes live.
 
 ## Models
 
@@ -29,6 +31,10 @@ A ground stake built to print lying on its side, so the spike's length runs alon
 A replacement basket for an in-ground pool skimmer. The diameters, height, walls, hole pattern and fit are Customizer settings, and one end detaches so that every part prints flat. Three short fit tests check the fits before you print a whole basket.
 
 **License:** CC BY-NC 4.0 · **OpenSCAD:** 2021.01 and later, no libraries · **Printed:** an earlier version, v1.3, is in use in a pool; v1.5 has not been printed · **Listing:** not listed yet
+
+## Related
+
+[Parametric Cable Management Box](https://github.com/prisant-labs/3d-cable-box-parametric-openscad) is a Prisant Labs model that lives in its own repository. It makes a cable box of any size, with openings on any wall, an optional cable-wrapping post and optional Gridfinity interfaces. Its latest release is v2.0.0.
 
 ## Using a model
 
