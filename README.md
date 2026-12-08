@@ -10,7 +10,7 @@ Each model below has a short summary here. Its own README, in its folder, is the
 
 ### [Customizable Ground Stake (Vertical Print)](models/ground-stake-print-vertical/)
 
-<a href="models/ground-stake-print-vertical/"><img src="models/ground-stake-print-vertical/docs/gallery/variations.png" alt="Six ground stakes standing at the same scale: square post, round tube with grip rings, round tube screwed through, heavy duty with a chisel tip, six spines with an ogive tip, and a 30 mm post with a longer spike" width="720"></a>
+<a href="models/ground-stake-print-vertical/"><img src="models/ground-stake-print-vertical/docs/gallery/variations.png" alt="Six ground stakes standing at the same scale: square post, round tube with grip rings, round tube screwed through, heavy duty with a chisel tip, a short solid spike, and a 30 mm post with a longer spike" width="720"></a>
 
 A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
 
