@@ -4,6 +4,7 @@ Regenerate the images in docs/ from the current model.
 
   docs/hero.png                 3/4 view of the connector end, "Round tube 15 mm ID"
   docs/presets.png              the five saved presets side by side
+  docs/gallery/variations.png   four presets and two other settings, at one scale
   docs/tips.png                 cone, ogive and chisel tips
   docs/gallery/spines.png       0 (solid), 2, 3, 4, 6 and 8 spines
   docs/gallery/support-free.png square and round, Support_free on and off, seen from below
@@ -34,7 +35,7 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCAD = os.path.join(ROOT, "ground-stake-print-vertical.scad")
@@ -52,6 +53,18 @@ CONNECTOR = (0, 0, 5, 62, 0, 30, 90)  # 3/4 view of the connector end
 UNDERSIDE = (0, 0, 4, 112, 0, 30, 85)  # looking up at the plates
 STANDING = (0, 0, 0, 80, 0, 30, 0)  # whole part, fitted to the frame
 TIP = (0, 0, 106, 80, 0, 35, 70)  # the last 15 mm
+VARIATIONS_VIEW = (0, 0, 100, 80, 0, 30, 560)  # whole part, fixed distance for a common scale
+
+# The variations line-up: four saved presets, then two settings the presets do not cover.
+# Each entry is (caption, preset or None, extra settings).
+VARIATIONS = [
+    ("Square post\n15 mm", "Square post 15 mm", {}),
+    ("Round tube\ngrip rings", "Round tube 15 mm ID", {}),
+    ("Round tube\nscrewed through", "Round tube, screwed through", {}),
+    ("Heavy duty\nchisel tip", "Heavy duty, rocky ground", {}),
+    ("Six spines\nogive tip", None, dict(Connector_shape="circle", Spines=6, Tip_style="ogive")),
+    ("30 mm post\nlonger spike", None, dict(Connector_size=30, Spike_length=160)),
+]
 
 
 class Renderer:
@@ -148,6 +161,17 @@ def strip(tiles, labels, pad=20):
     return sheet
 
 
+def crop_common(images, margin=30):
+    """Trim every image to the same rows, the union of the part in all of them, so a set shot
+    with one fixed camera keeps its common scale. The columns are kept, so tiles stay evenly
+    spaced."""
+    blank = Image.new("RGB", images[0].size, BG)
+    boxes = [b for b in (ImageChops.difference(im, blank).getbbox() for im in images) if b]
+    top = max(min(b[1] for b in boxes) - margin, 0)
+    bottom = min(max(b[3] for b in boxes) + margin, images[0].height)
+    return [im.crop((0, top, im.width, bottom)) for im in images]
+
+
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -157,6 +181,9 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--openscad", default=os.environ.get("OPENSCAD", "openscad"))
+    ap.add_argument(
+        "--only-variations", action="store_true", help="render gallery/variations.png and stop"
+    )
     args = ap.parse_args()
     if shutil.which(args.openscad) is None and not os.path.exists(args.openscad):
         sys.exit(f"OpenSCAD not found at '{args.openscad}'. Pass --openscad or set OPENSCAD.")
@@ -174,6 +201,18 @@ def main():
     try:
         with open(PRESETS, encoding="utf-8") as f:
             presets = list(json.load(f)["parameterSets"].keys())
+
+        # Variations: presets and other settings side by side, at one scale.
+        tiles = crop_common(
+            [
+                r.shot(r.mesh(p, **d), (320, 1100), VARIATIONS_VIEW, ortho=True)
+                for _, p, d in VARIATIONS
+            ]
+        )
+        save(strip(tiles, [label for label, _, _ in VARIATIONS]), "gallery", "variations.png")
+        if args.only_variations:
+            print("wrote\n  " + "\n  ".join(written))
+            return
 
         # Hero: the connector end is where all the detail lives.
         save(r.shot(r.mesh("Round tube 15 mm ID"), (1200, 800), CONNECTOR), "hero.png")

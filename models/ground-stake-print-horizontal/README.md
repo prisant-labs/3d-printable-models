@@ -75,6 +75,10 @@ Choose this model when you want the layers to run along the spike. Choose the ve
 
 Every picture here is rendered from the current `.scad` by `tools/render_images.py`, so none of them can drift from what the model makes.
 
+**What the settings can change.** The three saved presets, then a 30 mm square post with a longer spike, and a round plug with a screw hole and a short spike. All five lie as they print and are drawn at the same scale.
+
+![Five horizontal stakes at the same scale, lying as they print: the three presets, a 30 mm square post with a longer spike, and a round plug with a screw hole and a short spike](docs/gallery/variations.png)
+
 **The plug, cut through and seen end on.** Both plugs are 24 mm, and the line under each is the print bed. A round plug is trimmed flat where its curve would overhang by more than 40 degrees, and that flat is what sits on the bed.
 
 ![Square and round plugs cut through, each standing on the bed line](docs/gallery/sections.png)

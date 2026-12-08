@@ -4,6 +4,7 @@ Regenerate the images in docs/ from the current model.
 
   docs/hero.png               3/4 view of the "Solar path light, 24 mm" preset
   docs/presets.png            the saved presets, one per row
+  docs/gallery/variations.png the presets and two other settings side by side, at one scale
   docs/gallery/sections.png   the plug's cross section, square and round, seen end on
   docs/gallery/retention.png  bare, grip rings, screw hole
   docs/gallery/sizes.png      9, 15 and 30 mm connectors at the same scale
@@ -52,6 +53,29 @@ ANGLED = (0, 0, 0, 62, 0, -28, 0)  # 3/4 view from above, plug end nearest
 PLUG_END = (12, 0, 8, 62, 0, -28, 95)  # the same view, close on the connector
 SIDE = (70, 0, 10, 72, 0, -12, 260)  # the whole part, nearly side on
 END_ON = (8, 0, 11, 90, 0, -90, 80)  # looking back at a cut face from the point
+# Looking along the part from behind the plug, so a long part fits a narrow tile.
+ALONG = (75, 0, 0, 58, 0, -62, 800)
+
+# The variations line-up: the three saved presets, then two settings the presets do not cover.
+# Each entry is (caption, preset or None, extra settings).
+VARIATIONS = [
+    ("Square post\n15 mm", "Square post 15 mm", {}),
+    ("Round tube\n15 mm, grip rings", "Round tube 15 mm ID", {}),
+    ("Solar path light\n24 mm", "Solar path light, 24 mm", {}),
+    ("30 mm post\nlonger spike", None, dict(Connector_size=30, Spike_length=160)),
+    (
+        "Screw hole\nshort spike",
+        None,
+        dict(
+            Connector_shape="circle",
+            Screw_hole=3.5,
+            Grip_rings=2,
+            Connector_depth=18,
+            Fit_clearance=0.35,
+            Spike_length=60,
+        ),
+    ),
+]
 
 
 class Renderer:
@@ -188,6 +212,9 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--openscad", default=os.environ.get("OPENSCAD", "openscad"))
+    ap.add_argument(
+        "--only-variations", action="store_true", help="render gallery/variations.png and stop"
+    )
     args = ap.parse_args()
     if shutil.which(args.openscad) is None and not os.path.exists(args.openscad):
         sys.exit(f"OpenSCAD not found at '{args.openscad}'. Pass --openscad or set OPENSCAD.")
@@ -205,6 +232,15 @@ def main():
     try:
         with open(PRESETS, encoding="utf-8") as f:
             presets = list(json.load(f)["parameterSets"].keys())
+
+        # Variations: presets and other settings side by side, lying as they print, at one scale.
+        tiles = crop_common(
+            [r.shot(r.mesh(p, **d), (420, 1000), ALONG, ortho=True) for _, p, d in VARIATIONS]
+        )
+        save(strip(tiles, [label for label, _, _ in VARIATIONS]), "gallery", "variations.png")
+        if args.only_variations:
+            print("wrote\n  " + "\n  ".join(written))
+            return
 
         # Hero: the printed preset, lying as it prints.
         hero = r.shot(r.mesh("Solar path light, 24 mm"), (2400, 1500), ANGLED, fit=True)
