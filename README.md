@@ -10,7 +10,7 @@ Each model below has a short summary here. Its own README, in its folder, is the
 
 ### [Customizable Ground Stake (Vertical Print)](models/ground-stake-print-vertical/)
 
-<a href="models/ground-stake-print-vertical/"><img src="models/ground-stake-print-vertical/docs/hero.png" alt="The ground stake's connector end, with grip rings, a tie band and a collar" width="480"></a>
+<a href="models/ground-stake-print-vertical/"><img src="models/ground-stake-print-vertical/docs/presets.png" alt="Five ground stakes standing side by side, one per preset: the original shape, a square post, a round tube, a round tube screwed through, and a heavy-duty stake for rocky ground" width="720"></a>
 
 A ground stake that plugs into a square post or a round tube, such as the stem of a solar path light, a sign post or PVC pipe. It prints standing up, and in its support-free mode no face overhangs more than 45 degrees, so it needs no supports. Five presets cover common posts and tubes, and every size is a Customizer setting.
 
@@ -18,7 +18,7 @@ A ground stake that plugs into a square post or a round tube, such as the stem o
 
 ### [Customizable Ground Stake (Horizontal Print)](models/ground-stake-print-horizontal/)
 
-<a href="models/ground-stake-print-horizontal/"><img src="models/ground-stake-print-horizontal/docs/hero.png" alt="The horizontal ground stake lying as it prints, with two grip rings and a collar on the plug end" width="480"></a>
+<a href="models/ground-stake-print-horizontal/"><img src="models/ground-stake-print-horizontal/docs/presets.png" alt="Three horizontal ground stakes lying as they print, one per preset: a square post, a round tube, and the larger plug for a solar path light" width="720"></a>
 
 A ground stake built to print lying on its side, so the spike's length runs along the layers instead of across them. Its section is solid, and a round plug is trimmed flat where it sits on the bed, so no face overhangs more than 40 degrees and it needs no supports. Three presets cover a square post, a round tube and the pole of a solar path light.
 
@@ -26,7 +26,7 @@ A ground stake built to print lying on its side, so the spike's length runs alon
 
 ### [Pool Skimmer Basket](models/pool-skimmer-basket/)
 
-<a href="models/pool-skimmer-basket/"><img src="models/pool-skimmer-basket/docs/hero.png" alt="The skimmer basket the right way up, with its rim at the top and square holes all around" width="480"></a>
+<a href="models/pool-skimmer-basket/"><img src="models/pool-skimmer-basket/docs/gallery/variations.png" alt="Four skimmer baskets at the same scale: the default size, a wider and shallower basket with larger holes, a taller straight-sided basket with slotted holes, and a smaller basket with a wider rim" width="720"></a>
 
 A replacement basket for an in-ground pool skimmer. The diameters, height, walls, hole pattern and fit are Customizer settings, and one end detaches so that every part prints flat. Three short fit tests check the fits before you print a whole basket.
 

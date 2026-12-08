@@ -54,7 +54,7 @@ A script starts in its model's own `tools/` folder. When a second model needs it
 5. The README has the standard sections (see section 6), and a script generates its images.
 6. A `LICENSE` file is in place, and the README records provenance (see section 7).
 7. No meshes are committed.
-8. The root README lists the model with its hero image and a short summary (see section 6).
+8. The root README lists the model with an image of its variations and a short summary (see section 6).
 9. The model's scripts point at the published file and run from the published folder.
 10. Nothing in the folder fails the privacy rules in section 8.
 
@@ -111,7 +111,7 @@ A family stays flat in `models/`, with no folder per system. Branch names, commi
 
 ## 6. Model README, images and library
 
-- **Two levels of README.** The root README is the collection's front page. Each model gets a heading that links to its folder, its hero image, a summary of two or three sentences, and one line of facts: license, OpenSCAD version, whether it has been printed, and where it is listed. The model's own README is the full guide, and it stands alone. It must make sense to someone who never sees the root README, as if the folder had been copied out as its own repository. So it explains the model from the start and does not rely on the root README for anything.
+- **Two levels of README.** The root README is the collection's front page. Each model gets a heading that links to its folder, an image of its variations, a summary of two or three sentences, and one line of facts: license, OpenSCAD version, whether it has been printed, and where it is listed. The variations image shows several presets or settings side by side, with a caption under each, so a visitor sees the range of the model rather than one example; it is one of the model's own generated images, shown 720 pixels wide. The model's own README is the full guide, and it stands alone. It must make sense to someone who never sees the root README, as if the folder had been copied out as its own repository. So it explains the model from the start and does not rely on the root README for anything.
 - The README sections, in order, are: what it makes, gallery, quick start, requirements, presets, parameters, printing, design notes, how it is verified, troubleshooting, contributing, license and attribution, and changelog. [`../templates/model/README.md`](../templates/model/README.md) is the template.
 - **The top of a model README.** Above the sections come the title, a license badge and an OpenSCAD badge (plus a badge for any library), a tagline of one or two sentences, the hero image, and a short file tree. A contents list follows, linking every section.
 - **Extra sections.** A model may add a section that the standard list does not name, such as a sizing guide. Place it next to the standard section it explains, as a section of its own or a subsection of that one, and add it to the contents list. The standard sections keep their names and their order.

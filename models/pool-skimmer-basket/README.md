@@ -58,6 +58,10 @@ The first basket was made to replace skimmer basket part R38013A, which is also 
 
 Every picture here is rendered from the current `.scad` by `tools/render_images.py`, so none of them can drift from what the model makes.
 
+**What the settings can change.** These four baskets are drawn at the same scale, each with its detachable base in place. They show the range of the Customizer, not the sizes of real skimmers, so measure your own skimmer before you print.
+
+![Four skimmer baskets at the same scale: the default size, a wider and shallower basket with larger holes, a taller straight-sided basket with slotted holes, and a smaller basket with a wider rim](docs/gallery/variations.png)
+
 **Both parts as they print.** With a detachable base, the basket prints upside down on its rim and the base prints flat, nested inside the rim end. With a detachable rim, the basket prints upright and the rim prints flat around its foot.
 
 ![The two modes side by side: the upside-down basket with its base nested inside, and the upright basket with its rim around it](docs/gallery/modes.png)
