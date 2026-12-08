@@ -82,7 +82,7 @@ VARIATIONS = [
     ),
 ]
 VARIATION_TILE = (420, 520)  # trimmed top and bottom after rendering
-VARIATION_CAMERA = (0, 0, 0, 62, 0, 30, 1200)
+VARIATION_CAMERA = (0, 0, 0, 62, 0, 30, 1000)
 
 
 class Renderer:

@@ -64,6 +64,10 @@ A spike that drives into soil, with a connector on the other end that plugs into
 
 Every picture here is rendered from the current `.scad` by `tools/render_images.py`, so none of them can drift from what the model actually makes.
 
+**What the settings can change.** Four of the saved presets, then a round connector with six spines and an ogive tip, and a 30 mm square post with a longer spike. All six are drawn at the same scale.
+
+![Six ground stakes standing at the same scale: square post, round tube with grip rings, round tube screwed through, heavy duty with a chisel tip, six spines with an ogive tip, and a 30 mm post with a longer spike](docs/gallery/variations.png)
+
 **Spine count.** Cut off 30 mm up to show the cross section. `Spines = 0` gives a solid taper; 2 to 8 is the useful range.
 
 ![Cross sections with 0, 2, 3, 4, 6 and 8 spines](docs/gallery/spines.png)
