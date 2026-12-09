@@ -62,7 +62,11 @@ VARIATIONS = [
     ("Round tube\ngrip rings", "Round tube 15 mm ID", {}),
     ("Round tube\nscrewed through", "Round tube, screwed through", {}),
     ("Heavy duty\nchisel tip", "Heavy duty, rocky ground", {}),
-    ("Six spines\nogive tip", None, dict(Connector_shape="circle", Spines=6, Tip_style="ogive")),
+    (
+        "Solid spike\nshort",
+        None,
+        dict(Connector_shape="circle", Spines=0, Core_diameter=8, Spike_length=60),
+    ),
     ("30 mm post\nlonger spike", None, dict(Connector_size=30, Spike_length=160)),
 ]
 
