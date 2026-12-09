@@ -106,6 +106,7 @@ def numbers_in(text):
     text = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", " ", text)  # dates
     text = re.sub(r"\bv\d+(\.\d+)*\b", " ", text)  # versions
     text = re.sub(r"\b(2021\.01|2025\.12)\b", " ", text)  # OpenSCAD releases
+    text = re.sub(r"^\s*\d+\.\s", " ", text, flags=re.M)  # numbered-list markers
     for pn in PART_NUMBERS:
         text = text.replace(pn, " ")
     return re.findall(r"(?<![\w.])\d+(?:[.,]\d+)*(?![\w])", text)
